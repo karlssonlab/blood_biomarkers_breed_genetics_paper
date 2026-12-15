@@ -25,6 +25,8 @@ intermed_phenos <- gsub("_sqrt_transformed", "", intermed_phenos)
 
 ##### read in Ben's RData file with longitudinal data ####
 #file can be found in DataDryad within longitudinal_Rdata_files_for_survival_analysis
+load("~/Desktop/dap_dryad_prep/longitudinal_Rdata_files_for_survival_analysis/addingCBC_chem_forVista_data5")
+load("~/Desktop/dap_dryad_prep/longitudinal_Rdata_files_for_survival_analysis/longitudinalData2")
 load("../tables/survival_analysis_input_files/addingCBC_chem_forVista_data5")
 
 # 957 dogs with CBC/Chem longitudinal data
@@ -179,128 +181,129 @@ endophenotype_coxph_df <- endophenotype_coxph_df %>% mutate(phenotype = case_whe
   TRUE ~ covariates ))
 
 
+##### analysis no longer used in manuscript 
 #### potassium and globulins - high risk breeds composite variable in cox ph model ####
-lmer_results <- read_sheet(dap_supp_url, sheet = "Data S8_LMER")
-
-potassium_sig_results <- lmer_results %>% filter(phenotype == "krt_cp_potassium_value_ln_transformed") %>% arrange(desc(abs(REML.t.val))) %>% filter(ML.anova.p < 0.05)
-
-# take top 9 breeds since potassium has 9 significant effects
-globulin_sig_results <- lmer_results %>% filter(phenotype == "krt_cp_globulins_value_ln_transformed") %>% arrange(desc(abs(REML.t.val))) %>% filter(ML.anova.p < 0.05)
-
-# albumin globulin ratio top breeds
-alb_glob_sig_results <- lmer_results %>% filter(phenotype == "krt_cp_alb_glob_ratio_value_ln_transformed") %>% arrange(desc(abs(REML.t.val))) %>% filter(ML.anova.p < 0.05)
-
-# sodium potassium ratio top breeds
-sodium_potassium_sig_results <- lmer_results %>% filter(phenotype == "krt_cp_sp_ratio_value_ln_transformed") %>% arrange(desc(abs(REML.t.val))) %>% filter(ML.anova.p < 0.05)
-
-
-potassium_top_breeds <- potassium_sig_results %>% pull(breed)
-globulin_top_breeds <- globulin_sig_results %>% head(n=9) %>% pull(breed)
-alb_glob_top_breeds <- alb_glob_sig_results %>% head(n=9) %>% pull(breed)
-sodium_potassium_top_breeds <- sodium_potassium_sig_results %>% head(n = 9) %>% pull(breed)
-
-ancestry <- read_sheet("https://docs.google.com/spreadsheets/d/1-fWTNQvS2NeeVVcO1eoI9pIOiuh_NFO9tI5K_wfuDyA/edit?gid=2137210148#gid=2137210148", sheet = "Data S15_BREED_ANC")
-ancestry$dog_id <- as.character(ancestry$dog_id)
-
-# ancestries added in 
-anc_ldat_blood_scaled_df <- ldat_blood_scaled_df %>% left_join(ancestry, by = "dog_id")
-anc_ldat_blood_scaled_df <- anc_ldat_blood_scaled_df %>% pivot_wider(names_from= "pop", values_from = "pct", values_fill = 0)
-
-# create composite breed scores for the top 9 significant breeds in LMER analysis
-anc_ldat_blood_scaled_df <- anc_ldat_blood_scaled_df %>% mutate(potassium_risk_breeds_composite_ancestry = rowSums(across(all_of(potassium_top_breeds))))
-anc_ldat_blood_scaled_df <- anc_ldat_blood_scaled_df %>% mutate(globulin_risk_breeds_composite_ancestry = rowSums(across(all_of(globulin_top_breeds))))
-anc_ldat_blood_scaled_df <- anc_ldat_blood_scaled_df %>% mutate(alb_glob_risk_breeds_composite_ancestry = rowSums(across(all_of(alb_glob_top_breeds))))
-anc_ldat_blood_scaled_df <- anc_ldat_blood_scaled_df %>% mutate(sodium_potassium_risk_breeds_composite_ancestry = rowSums(across(all_of(sodium_potassium_top_breeds))))
-summary(anc_ldat_blood_scaled_df$potassium_risk_breeds_composite_ancestry)
-
-# run cox ph model with composite breed score as fixed effect 
-potassium_anc_composite_coxmodel <- coxph(Surv(tstart, tstop, death == "Dead") ~ recruitmentAge + Weight_Class_10KGBin_at_HLES + sex + krt_cp_potassium_value + potassium_risk_breeds_composite_ancestry, data = anc_ldat_blood_scaled_df)
-
-summary(potassium_anc_composite_coxmodel)
-
-potassium_tidy_cox <- as.data.frame(tidy(potassium_anc_composite_coxmodel, exponentiate = TRUE, conf.int = TRUE))
-
-# forest plot with ggplot and the tidy dataframe above
-potassium_anc_high_risk_breeds_plot <- ggplot(potassium_tidy_cox, aes(x = estimate, y = term)) +
-  geom_point(size = 3) +                                   # points for estimates
-  geom_errorbarh(aes(xmin = conf.low, xmax = conf.high),   # horizontal error bars
-                 height = 0.2) +
-  geom_vline(xintercept = 1, linetype = "dashed") +        # reference line at 1
-  scale_x_continuous(name = "hazard ratio") +
-  geom_text(aes(label = ifelse(p.value < 0.001, "<0.001", sprintf("p=%.3f", p.value))),
-            hjust = -2.6, vjust = -1, size = 4)+
-  geom_text(aes(label = round(estimate,2)), vjust = -1, size = 4) +
-  ylab("") +
-  theme_cowplot()
-
-ggsave("../vista_plots/potassium_forestplot_w_ancestry_high_risk_breeds_20251208.pdf", potassium_anc_high_risk_breeds_plot, width = 12, height = 6)
-
-# globulin
-globulin_anc_composite_coxmodel <- coxph(Surv(tstart, tstop, death == "Dead") ~ recruitmentAge + Weight_Class_10KGBin_at_HLES + sex + krt_cp_globulins_value + globulin_risk_breeds_composite_ancestry, data = anc_ldat_blood_scaled_df)
-
-summary(globulin_anc_composite_coxmodel)
-
-globulin_tidy_cox <- as.data.frame(tidy(globulin_anc_composite_coxmodel, exponentiate = TRUE, conf.int = TRUE))
-
-# forest plot with ggplot and the tidy dataframe above
-globulin_anc_high_risk_breeds_plot <- ggplot(globulin_tidy_cox, aes(x = estimate, y = term)) +
-  geom_point(size = 3) +                                   # points for estimates
-  geom_errorbarh(aes(xmin = conf.low, xmax = conf.high),   # horizontal error bars
-                 height = 0.2) +
-  geom_vline(xintercept = 1, linetype = "dashed") +        # reference line at 1
-  scale_x_continuous(name = "hazard ratio") +
-  geom_text(aes(label = ifelse(p.value < 0.001, "<0.001", sprintf("p=%.3f", p.value))),
-            hjust = -2.6, vjust = -1, size = 4)+
-  geom_text(aes(label = round(estimate,2)), vjust = -1, size = 4) +
-  ylab("") +
-  theme_cowplot()
-
-ggsave("../vista_plots/globulin_forestplot_w_ancestry_high_risk_breeds_20251208.pdf", globulin_anc_high_risk_breeds_plot, width = 12, height = 6)
-
-
-# albumin globulin ratio
-# run cox ph model with composite breed score as fixed effect 
-alb_glob_composite_coxmodel <- coxph(Surv(tstart, tstop, death == "Dead") ~ recruitmentAge + Weight_Class_10KGBin_at_HLES + sex + krt_cp_alb_glob_ratio_value + alb_glob_risk_breeds_composite_ancestry, data = anc_ldat_blood_scaled_df)
-
-summary(alb_glob_composite_coxmodel)
-
-alb_glob_tidy_cox <- as.data.frame(tidy(alb_glob_composite_coxmodel, exponentiate = TRUE, conf.int = TRUE))
-
-
-# sodium potassium ratio 
-sodium_potassium_composite_coxmodel <- coxph(Surv(tstart, tstop, death == "Dead") ~ recruitmentAge + Weight_Class_10KGBin_at_HLES + sex + krt_cp_sp_ratio_value + sodium_potassium_risk_breeds_composite_ancestry, data = anc_ldat_blood_scaled_df)
-
-summary(sodium_potassium_composite_coxmodel)
-
-sodium_potassium_tidy_cox <- as.data.frame(tidy(sodium_potassium_composite_coxmodel, exponentiate = TRUE, conf.int = TRUE))
-
-# composite ancestry for hydroxyproline and effect of top 9 risk breeds impacting hydroxyproline
-# ancestries added in 
-anc_ldat_mzs_scaled_df <- ldat_mzs_scaled_df %>% left_join(ancestry, by = "dog_id")
-anc_ldat_mzs_scaled_df <- anc_ldat_mzs_scaled_df %>% pivot_wider(names_from= "pop", values_from = "pct", values_fill = 0)
-
-hydroxyp_sig_results <- lmer_results %>% filter(phenotype == "Hydroxyproline") %>% arrange(desc(abs(REML.t.val))) %>% filter(ML.anova.p < 0.05)
-hydroxyp_top_breeds <- hydroxyp_sig_results %>% pull(breed)
-
-# create composite breed scores for the top 9 significant breeds in LMER analysis
-anc_ldat_mzs_scaled_df <- anc_ldat_mzs_scaled_df %>% mutate(hydroxyproline_risk_breeds_composite_ancestry = rowSums(across(all_of(hydroxyp_top_breeds))))
-
-# hydroxyproline multivariate cox model with composite breed ancestry as predictor
-hydroxyproline_composite_coxmodel <- coxph(Surv(tstart, tstop, death == "Dead") ~ recruitmentAge + bestWt + sex + Hydroxyproline + hydroxyproline_risk_breeds_composite_ancestry, data = anc_ldat_mzs_scaled_df)
-
-summary(hydroxyproline_composite_coxmodel)
-
-hydroxyp_tidy_cox <- as.data.frame(tidy(hydroxyproline_composite_coxmodel, exponentiate = TRUE, conf.int = TRUE))
-
-# combine the 5 traits with composite breed ancestry results 
-alb_glob_tidy_cox$phenotype = "albumin_globulin_ratio"
-globulin_tidy_cox$phenotype = "globulin"
-potassium_tidy_cox$phenotype = "potassium"
-sodium_potassium_tidy_cox$phenotype = "sodium_potassium_ratio"
-hydroxyp_tidy_cox$phenotype = "Hydroxyproline"
-
-five_aging_based_traits_tidy_cox = rbind(alb_glob_tidy_cox, globulin_tidy_cox, potassium_tidy_cox, sodium_potassium_tidy_cox, hydroxyp_tidy_cox)
-
-five_aging_based_traits_tidy_cox$term <- gsub("bestWt", "best_weight", five_aging_based_traits_tidy_cox$term)
-write_sheet(five_aging_based_traits_tidy_cox, ss = dap_supp_url, sheet = "Data S_COX_HAZ_W_BREED_ANC")
-
+# lmer_results <- read_sheet(dap_supp_url, sheet = "Data S8_LMER")
+# 
+# potassium_sig_results <- lmer_results %>% filter(phenotype == "krt_cp_potassium_value_ln_transformed") %>% arrange(desc(abs(REML.t.val))) %>% filter(ML.anova.p < 0.05)
+# 
+# # take top 9 breeds since potassium has 9 significant effects
+# globulin_sig_results <- lmer_results %>% filter(phenotype == "krt_cp_globulins_value_ln_transformed") %>% arrange(desc(abs(REML.t.val))) %>% filter(ML.anova.p < 0.05)
+# 
+# # albumin globulin ratio top breeds
+# alb_glob_sig_results <- lmer_results %>% filter(phenotype == "krt_cp_alb_glob_ratio_value_ln_transformed") %>% arrange(desc(abs(REML.t.val))) %>% filter(ML.anova.p < 0.05)
+# 
+# # sodium potassium ratio top breeds
+# sodium_potassium_sig_results <- lmer_results %>% filter(phenotype == "krt_cp_sp_ratio_value_ln_transformed") %>% arrange(desc(abs(REML.t.val))) %>% filter(ML.anova.p < 0.05)
+# 
+# 
+# potassium_top_breeds <- potassium_sig_results %>% pull(breed)
+# globulin_top_breeds <- globulin_sig_results %>% head(n=9) %>% pull(breed)
+# alb_glob_top_breeds <- alb_glob_sig_results %>% head(n=9) %>% pull(breed)
+# sodium_potassium_top_breeds <- sodium_potassium_sig_results %>% head(n = 9) %>% pull(breed)
+# 
+# ancestry <- read_sheet("https://docs.google.com/spreadsheets/d/1-fWTNQvS2NeeVVcO1eoI9pIOiuh_NFO9tI5K_wfuDyA/edit?gid=2137210148#gid=2137210148", sheet = "Data S15_BREED_ANC")
+# ancestry$dog_id <- as.character(ancestry$dog_id)
+# 
+# # ancestries added in 
+# anc_ldat_blood_scaled_df <- ldat_blood_scaled_df %>% left_join(ancestry, by = "dog_id")
+# anc_ldat_blood_scaled_df <- anc_ldat_blood_scaled_df %>% pivot_wider(names_from= "pop", values_from = "pct", values_fill = 0)
+# 
+# # create composite breed scores for the top 9 significant breeds in LMER analysis
+# anc_ldat_blood_scaled_df <- anc_ldat_blood_scaled_df %>% mutate(potassium_risk_breeds_composite_ancestry = rowSums(across(all_of(potassium_top_breeds))))
+# anc_ldat_blood_scaled_df <- anc_ldat_blood_scaled_df %>% mutate(globulin_risk_breeds_composite_ancestry = rowSums(across(all_of(globulin_top_breeds))))
+# anc_ldat_blood_scaled_df <- anc_ldat_blood_scaled_df %>% mutate(alb_glob_risk_breeds_composite_ancestry = rowSums(across(all_of(alb_glob_top_breeds))))
+# anc_ldat_blood_scaled_df <- anc_ldat_blood_scaled_df %>% mutate(sodium_potassium_risk_breeds_composite_ancestry = rowSums(across(all_of(sodium_potassium_top_breeds))))
+# summary(anc_ldat_blood_scaled_df$potassium_risk_breeds_composite_ancestry)
+# 
+# # run cox ph model with composite breed score as fixed effect 
+# potassium_anc_composite_coxmodel <- coxph(Surv(tstart, tstop, death == "Dead") ~ recruitmentAge + Weight_Class_10KGBin_at_HLES + sex + krt_cp_potassium_value + potassium_risk_breeds_composite_ancestry, data = anc_ldat_blood_scaled_df)
+# 
+# summary(potassium_anc_composite_coxmodel)
+# 
+# potassium_tidy_cox <- as.data.frame(tidy(potassium_anc_composite_coxmodel, exponentiate = TRUE, conf.int = TRUE))
+# 
+# # forest plot with ggplot and the tidy dataframe above
+# potassium_anc_high_risk_breeds_plot <- ggplot(potassium_tidy_cox, aes(x = estimate, y = term)) +
+#   geom_point(size = 3) +                                   # points for estimates
+#   geom_errorbarh(aes(xmin = conf.low, xmax = conf.high),   # horizontal error bars
+#                  height = 0.2) +
+#   geom_vline(xintercept = 1, linetype = "dashed") +        # reference line at 1
+#   scale_x_continuous(name = "hazard ratio") +
+#   geom_text(aes(label = ifelse(p.value < 0.001, "<0.001", sprintf("p=%.3f", p.value))),
+#             hjust = -2.6, vjust = -1, size = 4)+
+#   geom_text(aes(label = round(estimate,2)), vjust = -1, size = 4) +
+#   ylab("") +
+#   theme_cowplot()
+# 
+# ggsave("../vista_plots/potassium_forestplot_w_ancestry_high_risk_breeds_20251208.pdf", potassium_anc_high_risk_breeds_plot, width = 12, height = 6)
+# 
+# # globulin
+# globulin_anc_composite_coxmodel <- coxph(Surv(tstart, tstop, death == "Dead") ~ recruitmentAge + Weight_Class_10KGBin_at_HLES + sex + krt_cp_globulins_value + globulin_risk_breeds_composite_ancestry, data = anc_ldat_blood_scaled_df)
+# 
+# summary(globulin_anc_composite_coxmodel)
+# 
+# globulin_tidy_cox <- as.data.frame(tidy(globulin_anc_composite_coxmodel, exponentiate = TRUE, conf.int = TRUE))
+# 
+# # forest plot with ggplot and the tidy dataframe above
+# globulin_anc_high_risk_breeds_plot <- ggplot(globulin_tidy_cox, aes(x = estimate, y = term)) +
+#   geom_point(size = 3) +                                   # points for estimates
+#   geom_errorbarh(aes(xmin = conf.low, xmax = conf.high),   # horizontal error bars
+#                  height = 0.2) +
+#   geom_vline(xintercept = 1, linetype = "dashed") +        # reference line at 1
+#   scale_x_continuous(name = "hazard ratio") +
+#   geom_text(aes(label = ifelse(p.value < 0.001, "<0.001", sprintf("p=%.3f", p.value))),
+#             hjust = -2.6, vjust = -1, size = 4)+
+#   geom_text(aes(label = round(estimate,2)), vjust = -1, size = 4) +
+#   ylab("") +
+#   theme_cowplot()
+# 
+# ggsave("../vista_plots/globulin_forestplot_w_ancestry_high_risk_breeds_20251208.pdf", globulin_anc_high_risk_breeds_plot, width = 12, height = 6)
+# 
+# 
+# # albumin globulin ratio
+# # run cox ph model with composite breed score as fixed effect 
+# alb_glob_composite_coxmodel <- coxph(Surv(tstart, tstop, death == "Dead") ~ recruitmentAge + Weight_Class_10KGBin_at_HLES + sex + krt_cp_alb_glob_ratio_value + alb_glob_risk_breeds_composite_ancestry, data = anc_ldat_blood_scaled_df)
+# 
+# summary(alb_glob_composite_coxmodel)
+# 
+# alb_glob_tidy_cox <- as.data.frame(tidy(alb_glob_composite_coxmodel, exponentiate = TRUE, conf.int = TRUE))
+# 
+# 
+# # sodium potassium ratio 
+# sodium_potassium_composite_coxmodel <- coxph(Surv(tstart, tstop, death == "Dead") ~ recruitmentAge + Weight_Class_10KGBin_at_HLES + sex + krt_cp_sp_ratio_value + sodium_potassium_risk_breeds_composite_ancestry, data = anc_ldat_blood_scaled_df)
+# 
+# summary(sodium_potassium_composite_coxmodel)
+# 
+# sodium_potassium_tidy_cox <- as.data.frame(tidy(sodium_potassium_composite_coxmodel, exponentiate = TRUE, conf.int = TRUE))
+# 
+# # composite ancestry for hydroxyproline and effect of top 9 risk breeds impacting hydroxyproline
+# # ancestries added in 
+# anc_ldat_mzs_scaled_df <- ldat_mzs_scaled_df %>% left_join(ancestry, by = "dog_id")
+# anc_ldat_mzs_scaled_df <- anc_ldat_mzs_scaled_df %>% pivot_wider(names_from= "pop", values_from = "pct", values_fill = 0)
+# 
+# hydroxyp_sig_results <- lmer_results %>% filter(phenotype == "Hydroxyproline") %>% arrange(desc(abs(REML.t.val))) %>% filter(ML.anova.p < 0.05)
+# hydroxyp_top_breeds <- hydroxyp_sig_results %>% pull(breed)
+# 
+# # create composite breed scores for the top 9 significant breeds in LMER analysis
+# anc_ldat_mzs_scaled_df <- anc_ldat_mzs_scaled_df %>% mutate(hydroxyproline_risk_breeds_composite_ancestry = rowSums(across(all_of(hydroxyp_top_breeds))))
+# 
+# # hydroxyproline multivariate cox model with composite breed ancestry as predictor
+# hydroxyproline_composite_coxmodel <- coxph(Surv(tstart, tstop, death == "Dead") ~ recruitmentAge + bestWt + sex + Hydroxyproline + hydroxyproline_risk_breeds_composite_ancestry, data = anc_ldat_mzs_scaled_df)
+# 
+# summary(hydroxyproline_composite_coxmodel)
+# 
+# hydroxyp_tidy_cox <- as.data.frame(tidy(hydroxyproline_composite_coxmodel, exponentiate = TRUE, conf.int = TRUE))
+# 
+# # combine the 5 traits with composite breed ancestry results 
+# alb_glob_tidy_cox$phenotype = "albumin_globulin_ratio"
+# globulin_tidy_cox$phenotype = "globulin"
+# potassium_tidy_cox$phenotype = "potassium"
+# sodium_potassium_tidy_cox$phenotype = "sodium_potassium_ratio"
+# hydroxyp_tidy_cox$phenotype = "Hydroxyproline"
+# 
+# five_aging_based_traits_tidy_cox = rbind(alb_glob_tidy_cox, globulin_tidy_cox, potassium_tidy_cox, sodium_potassium_tidy_cox, hydroxyp_tidy_cox)
+# 
+# five_aging_based_traits_tidy_cox$term <- gsub("bestWt", "best_weight", five_aging_based_traits_tidy_cox$term)
+# write_sheet(five_aging_based_traits_tidy_cox, ss = dap_supp_url, sheet = "Data S_COX_HAZ_W_BREED_ANC")
+# 
