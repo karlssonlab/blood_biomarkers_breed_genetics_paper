@@ -1,0 +1,16 @@
+# Created by the scripts when they run (in local_dir, by default this folder): not part of the repository
+figures_pdf/
+figures_png/
+figures_svg/
+figures_stats/
+supp_tables_reproduced/
+caches/
+public_data_not_in_repo/*
+!public_data_not_in_repo/README.md
+images_used_to_make_figures_do_not_share/
+
+# System and RStudio files
+.DS_Store
+.Rhistory
+.RData
+.Rproj.user/

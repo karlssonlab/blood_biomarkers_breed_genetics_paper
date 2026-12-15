@@ -1,0 +1,83 @@
+breed_fleming	breed	n	Congen	Degen	Infect	Inflam	Metab	Neopl	Toxic	Traum	Vasc	Uncl
+Afghan Hound	afghan hound	238	0.013	0.034	0.092	0.008	0.055	0.353	0.008	0.097	0.029	0.311
+Airedale Terrier	airedale terrier	368	0.011	0.027	0.052	0.073	0.033	0.402	0.014	0.076	0.003	0.310
+Akita	akita	222	0.104	0.018	0.072	0.027	0.045	0.207	0.018	0.104	0.005	0.401
+Alaskan Malamute	alaskan malamute	415	0.024	0.007	0.089	0.034	0.055	0.342	0.007	0.089	0.005	0.347
+American Cocker Spaniel	cocker spaniel	2663	0.029	0.030	0.067	0.105	0.049	0.200	0.017	0.098	0.007	0.398
+American Eskimo	american eskimo	181	0.017	0.006	0.094	0.033	0.061	0.238	0.050	0.138	0.000	0.365
+American Staffordshire Terrier	american staffordshire terrier	423	0.035	0.007	0.210	0.007	0.024	0.220	0.012	0.203	0.012	0.270
+Australian Heeler	australian cattle dog	265	0.026	0.019	0.136	0.023	0.045	0.192	0.053	0.208	0.011	0.287
+Australian Shepherd	australian shepherd	592	0.054	0.014	0.105	0.025	0.034	0.236	0.051	0.179	0.010	0.292
+Basset Hound	basset hound	650	0.037	0.014	0.063	0.015	0.032	0.378	0.018	0.085	0.012	0.345
+Beagle	beagle	980	0.020	0.019	0.115	0.017	0.049	0.231	0.017	0.160	0.005	0.365
+Bernese Mountain Dog	bernese mountain dog	119	0.076	0.000	0.084	0.076	0.025	0.546	0.000	0.034	0.000	0.160
+Bichon Frise	bichon frise	287	0.042	0.028	0.066	0.049	0.080	0.213	0.014	0.084	0.000	0.425
+Black and Tan Coonhound	black and tan coonhound	118	0.042	0.000	0.144	0.000	0.059	0.229	0.025	0.110	0.008	0.381
+Border Collie	border collie	314	0.025	0.010	0.108	0.048	0.035	0.261	0.010	0.175	0.000	0.328
+Borzoi	borzoi	104	0.010	0.019	0.077	0.010	0.019	0.337	0.000	0.077	0.000	0.452
+Boston Terrier	boston terrier	473	0.034	0.032	0.061	0.025	0.074	0.304	0.025	0.066	0.011	0.368
+Bouvier des Flandres	bouvier des flandres	176	0.063	0.006	0.051	0.017	0.023	0.466	0.011	0.080	0.006	0.278
+Boxer	boxer	1093	0.026	0.011	0.057	0.024	0.059	0.443	0.014	0.070	0.003	0.295
+Brittany Spaniel	brittany	476	0.036	0.038	0.090	0.017	0.044	0.265	0.017	0.155	0.004	0.334
+Bull Terrier	bull terrier	121	0.041	0.033	0.132	0.017	0.050	0.215	0.017	0.132	0.008	0.355
+Bulldog	bulldog	578	0.135	0.019	0.090	0.007	0.052	0.204	0.012	0.073	0.010	0.398
+Bullmastiff	bullmastiff	134	0.045	0.022	0.075	0.022	0.037	0.440	0.007	0.097	0.015	0.239
+Cairn Terrier	cairn terrier	242	0.041	0.033	0.095	0.004	0.095	0.322	0.017	0.070	0.008	0.314
+Cardigan Welsh Corgi	cardigan welsh corgi	112	0.063	0.027	0.152	0.036	0.054	0.223	0.018	0.080	0.009	0.339
+Chesapeake Bay Retriever	chesapeake bay retriever	186	0.022	0.016	0.091	0.022	0.032	0.285	0.032	0.129	0.005	0.366
+Chihuahua	chihuahua	573	0.051	0.072	0.105	0.014	0.065	0.075	0.010	0.168	0.009	0.433
+Chow Chow	chow chow	631	0.068	0.017	0.114	0.027	0.022	0.206	0.033	0.166	0.008	0.338
+Collie	collie	979	0.048	0.020	0.073	0.026	0.037	0.265	0.027	0.127	0.008	0.371
+Dachshund	dachshund	1605	0.014	0.063	0.050	0.031	0.055	0.089	0.016	0.115	0.007	0.561
+Dachshund, Miniature	dachshund	448	0.022	0.033	0.056	0.022	0.049	0.060	0.020	0.123	0.013	0.600
+Dalmatian	dalmatian	568	0.055	0.014	0.104	0.023	0.063	0.181	0.030	0.086	0.002	0.442
+Doberman Pinscher	doberman pinscher	2773	0.036	0.022	0.082	0.021	0.118	0.260	0.011	0.093	0.005	0.353
+Dutch Pug	pug	321	0.084	0.019	0.109	0.028	0.037	0.125	0.016	0.062	0.003	0.517
+English Cocker Spaniel	english cocker spaniel	117	0.034	0.009	0.026	0.094	0.026	0.248	0.000	0.034	0.000	0.530
+English Pointer	english pointer	303	0.030	0.007	0.162	0.023	0.046	0.337	0.003	0.096	0.003	0.294
+English Setter	english setter	378	0.034	0.011	0.148	0.021	0.053	0.357	0.019	0.074	0.003	0.280
+English Springer Spaniel	english springer spaniel	890	0.033	0.020	0.084	0.048	0.057	0.297	0.016	0.102	0.009	0.334
+Finnish Spitz	finnish spitz	107	0.019	0.009	0.131	0.009	0.065	0.271	0.000	0.103	0.009	0.383
+Fox Terrier	wire fox terrier	221	0.072	0.027	0.081	0.027	0.068	0.244	0.005	0.104	0.018	0.353
+German Shepherd Dog	german shepherd dog	3827	0.034	0.022	0.102	0.019	0.027	0.277	0.021	0.111	0.007	0.379
+German Shorthaired Pointer	german shorthaired pointer	415	0.019	0.017	0.113	0.017	0.055	0.270	0.029	0.157	0.002	0.320
+Golden Retriever	golden retriever	4029	0.028	0.011	0.063	0.022	0.029	0.499	0.012	0.078	0.007	0.251
+Gordon Setter	gordon setter	120	0.025	0.017	0.067	0.000	0.050	0.383	0.008	0.125	0.000	0.325
+Great Dane	great dane	921	0.040	0.016	0.063	0.012	0.089	0.228	0.005	0.087	0.014	0.445
+Great Pyrenees	great pyrenees	188	0.064	0.021	0.096	0.005	0.048	0.362	0.000	0.128	0.016	0.261
+Greyhound	greyhound	473	0.030	0.002	0.165	0.019	0.061	0.216	0.004	0.163	0.015	0.326
+Irish Setter	irish setter	709	0.013	0.035	0.071	0.020	0.042	0.408	0.013	0.080	0.004	0.315
+Irish Wolfhound	irish wolfhound	217	0.046	0.014	0.078	0.023	0.074	0.318	0.009	0.055	0.028	0.355
+Jack Russell Terrier	jack russell terrier	116	0.069	0.026	0.095	0.034	0.034	0.172	0.034	0.198	0.009	0.328
+Keeshond	keeshond	257	0.035	0.023	0.082	0.078	0.097	0.280	0.016	0.082	0.008	0.300
+Labrador Retriever	labrador retriever	4398	0.025	0.014	0.105	0.023	0.034	0.340	0.025	0.141	0.007	0.287
+Lhasa Apso	lhasa apso	696	0.053	0.034	0.065	0.034	0.053	0.171	0.019	0.118	0.003	0.450
+Maltese	maltese	413	0.097	0.041	0.061	0.051	0.075	0.092	0.007	0.058	0.012	0.506
+Mastiff	mastiff	180	0.061	0.006	0.106	0.022	0.056	0.300	0.006	0.128	0.022	0.294
+Miniature Pinscher	miniature pinscher	112	0.071	0.018	0.071	0.036	0.080	0.036	0.045	0.196	0.009	0.438
+Mixed-Breed Dog	MIXED	17795	0.013	0.024	0.102	0.026	0.046	0.276	0.023	0.162	0.006	0.324
+Newfoundland	newfoundland	286	0.175	0.045	0.063	0.031	0.035	0.199	0.007	0.080	0.010	0.353
+Norwegian Elkhound	norwegian elkhound	243	0.025	0.016	0.107	0.008	0.053	0.374	0.037	0.078	0.012	0.288
+Old English Sheepdog	old english sheepdog	428	0.049	0.021	0.082	0.040	0.063	0.360	0.012	0.070	0.005	0.299
+Pekingese	pekingese	453	0.035	0.051	0.084	0.042	0.077	0.079	0.013	0.130	0.007	0.481
+Pembroke Welsh Corgi	pembroke welsh corgi	115	0.078	0.017	0.052	0.026	0.026	0.304	0.026	0.061	0.009	0.400
+Pomeranian	pomeranian	581	0.069	0.033	0.086	0.031	0.067	0.079	0.010	0.131	0.005	0.489
+Poodle, Miniature	poodle (toy)	1730	0.024	0.051	0.051	0.039	0.082	0.185	0.013	0.108	0.006	0.441
+Poodle, Standard	poodle	812	0.015	0.037	0.081	0.053	0.049	0.271	0.009	0.101	0.012	0.372
+Poodle, Toy	poodle (toy)	877	0.041	0.052	0.080	0.038	0.075	0.114	0.016	0.117	0.011	0.455
+Rhodesian Ridgeback	rhodesian ridgeback	123	0.041	0.024	0.081	0.024	0.016	0.374	0.016	0.081	0.016	0.325
+Rottweiler	rottweiler	1687	0.046	0.018	0.148	0.027	0.036	0.296	0.018	0.092	0.010	0.309
+Saint Bernard	saint bernard	413	0.022	0.022	0.082	0.017	0.061	0.269	0.007	0.104	0.027	0.390
+Samoyed	samoyed	491	0.055	0.026	0.067	0.035	0.073	0.261	0.029	0.086	0.002	0.367
+Schnauzer, Miniature	miniature schnauzer	1433	0.049	0.031	0.065	0.054	0.089	0.223	0.021	0.045	0.010	0.412
+Schnauzer, Standard	standard schnauzer	276	0.040	0.011	0.051	0.036	0.087	0.254	0.029	0.043	0.025	0.424
+Scottish Terrier	scottish terrier	477	0.027	0.008	0.059	0.040	0.057	0.476	0.015	0.044	0.006	0.268
+Shar-Pei	chinese shar-pei	497	0.062	0.004	0.099	0.048	0.085	0.229	0.010	0.099	0.006	0.358
+Shetland Sheepdog	shetland sheepdog	1429	0.020	0.027	0.059	0.023	0.054	0.303	0.012	0.105	0.015	0.383
+Shih Tzu	shih tzu	826	0.067	0.027	0.075	0.064	0.065	0.151	0.012	0.073	0.006	0.460
+Siberian Husky	siberian husky	816	0.026	0.015	0.132	0.026	0.040	0.295	0.015	0.115	0.010	0.326
+Treeing Walker Coonhound	treeing walker coonhound	152	0.007	0.007	0.257	0.013	0.046	0.184	0.020	0.164	0.007	0.296
+Vizsla	vizsla	118	0.008	0.034	0.076	0.017	0.059	0.364	0.008	0.136	0.000	0.297
+Weimaraner	weimaraner	324	0.034	0.006	0.105	0.028	0.034	0.250	0.025	0.090	0.019	0.410
+West Highland White Terrier	west highland white terrier	453	0.055	0.011	0.108	0.049	0.062	0.263	0.018	0.051	0.013	0.371
+Yorkshire Terrier	yorkshire terrier	1026	0.105	0.024	0.090	0.019	0.070	0.112	0.015	0.107	0.007	0.450
